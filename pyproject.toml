@@ -15,7 +15,7 @@ dependencies = [
     "sphinx",
     "sphinx-autobuild",
     "myst-parser",
-    "sphinx-palewire-theme>=0.1.10",
+    "sphinx-palewire-theme>=0.2.0",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -24,8 +24,61 @@ classifiers = [
 
 [dependency-groups]
 dev = [
+    "click",
     "pre-commit",
+    "ruff",
+    "ty",
+    "zizmor",
 ]
 
 [tool.setuptools]
 packages = []
+
+[tool.ruff]
+target-version = "py313"
+# The tutorial script is written for students to follow, so the linters leave
+# it exactly as the documentation shows it.
+extend-exclude = ["scrapers"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "B",    # flake8-bugbear
+    "W",    # pycodestyle warnings
+    "I",    # isort - import sorting
+    "UP",   # pyupgrade - modern Python idioms
+    "S",    # flake8-bandit - security issues
+    "SIM",  # flake8-simplify - code simplification
+    "PTH",  # flake8-use-pathlib - pathlib usage
+    "RUF",  # ruff-specific rules
+    "D",    # pydocstyle - docstring style
+]
+ignore = [
+    "E501",    # Line length
+    "S101",    # Allow assert
+    "SIM108",  # Don't force ternary expressions
+    "RUF001",  # Allow for curly quotes
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"docs/conf.py" = ["D100", "A001"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ty.src]
+# The tutorial script is teaching code that students type by hand.
+exclude = [
+    "scrapers/**",
+    "build/**",
+    ".venv/**",
+    ".github/**",
+    "**/__pycache__",
+]

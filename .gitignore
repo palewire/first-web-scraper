@@ -34,3 +34,10 @@ nosetests.xml
 .mr.developer.cfg
 .project
 .pydevproject
+
+# Local environment files and assistant links
+.env
+.env.worktree
+.claude/skills
+.ruff_cache
+.venv
