@@ -1,6 +1,3 @@
-```{include} _templates/nav.html
-```
-
 # First Web Scraper
 
 A step-by-step guide to writing a [web scraper](https://en.wikipedia.org/wiki/Web_scraping) with the Python programming language.

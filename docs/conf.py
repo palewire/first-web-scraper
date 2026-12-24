@@ -25,3 +25,7 @@ html_theme_options = {
 html_static_path = ["_static"]
 
 pygments_style = "sphinx"
+
+# The tutorial jumps from a page title straight to third-level headings. The
+# text is taught as written, so keep the headings and silence the warning.
+suppress_warnings = ["myst.header"]

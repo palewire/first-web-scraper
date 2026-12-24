@@ -23,3 +23,12 @@ make docs
 ```
 
 Open ``http://localhost:8000`` in your browser and start making changes.
+
+### Checking your work
+
+```bash
+make check    # lint, format, types and workflow audit
+make verify   # everything above plus a strict documentation build
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for more.
