@@ -368,7 +368,7 @@ for row in table.findAll('tr'):
         list_of_cells.append(text)
     list_of_rows.append(list_of_cells)
 
-outfile = open("inmates.csv", "")
+outfile = open("inmates.csv", "w")
 writer = csv.writer(outfile)
 writer.writerow(["Last", "First", "Middle", "Suffix", "Gender", "Race", "Age", "City", "State"])
 writer.writerows(list_of_rows)
