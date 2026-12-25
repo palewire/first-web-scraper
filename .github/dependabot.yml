@@ -16,14 +16,6 @@ updates:
     cooldown:
       default-days: 7
     # Major updates are left out, so each gets its own pull request.
-    # Temporary, for the auto-merge pilot (python-open-source-template#348): also offer
-    # two indirect packages, so there is a real update to merge. Remove afterwards.
-    allow:
-      - dependency-type: "direct"
-      - dependency-name: "urllib3"
-        dependency-type: "indirect"
-      - dependency-name: "idna"
-        dependency-type: "indirect"
     groups:
       python-dependencies:
         patterns: ["*"]
