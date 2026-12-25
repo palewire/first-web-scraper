@@ -49,9 +49,6 @@ this computer, and checks the printed rows and `inmates.csv`. It never contacts
 the county site, so it cannot tell you the real page has changed. Keep the
 fixture's names invented. CI runs it, and `ci-ok` requires it.
 
-One sample opens its file with mode `""` and fails. The test expects that
-failure; remove the `BROKEN` mark when the lesson is fixed.
-
 ## Documentation
 
 Build the docs with `make docs-check`. It fails on warnings. The

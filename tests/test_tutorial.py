@@ -256,16 +256,7 @@ def test_lesson_has_the_expected_samples() -> None:
     assert len(SAMPLES) == 11
 
 
-# The "add headers" sample opens the file with mode "", which Python rejects.
-# This marks the known mistake; remove the mark once the lesson is fixed.
-BROKEN = pytest.mark.xfail(
-    raises=ValueError, strict=True, reason='lesson uses open("inmates.csv", "")'
-)
-
-
-@pytest.mark.parametrize(
-    "stage", [pytest.param(i, marks=BROKEN) if i == 9 else i for i in range(11)]
-)
+@pytest.mark.parametrize("stage", range(11))
 def test_lesson_sample(
     stage: int,
     server: RosterServer,
