@@ -8,10 +8,18 @@ updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    # Major updates are left out, so each gets its own pull request.
     groups:
       python-dependencies:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -20,6 +28,11 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    # Major updates are left out, so each gets its own pull request.
     groups:
       github-actions:
         patterns: ["*"]
+        update-types: ["minor", "patch"]

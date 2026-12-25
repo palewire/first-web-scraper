@@ -54,6 +54,45 @@ jobs:
           name: release-candidate
           path: ./docs/_build/html/
 
+  check:
+    name: Check project
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.11.29"
+          enable-cache: true
+
+      - name: Install Python
+        run: uv python install 3.13
+
+      - name: Install Python dependencies
+        run: uv sync --all-groups --locked
+
+      - name: Run static checks
+        run: make check
+
+  # The one check that branch rules require. It runs even when earlier jobs
+  # fail, and passes only if every one of them passed.
+  ci-ok:
+    name: ci-ok
+    runs-on: ubuntu-latest
+    needs: [build, check]
+    if: always()
+    steps:
+      - name: Require every job to pass
+        if: >-
+          contains(needs.*.result, 'failure') ||
+          contains(needs.*.result, 'cancelled') ||
+          contains(needs.*.result, 'skipped')
+        run: exit 1
+
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
