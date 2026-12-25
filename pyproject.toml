@@ -25,6 +25,7 @@ classifiers = [
 [dependency-groups]
 dev = [
     "click",
+    "pytest",
     "pre-commit",
     "ruff",
     "ty",
@@ -33,6 +34,9 @@ dev = [
 
 [tool.setuptools]
 packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
 target-version = "py313"

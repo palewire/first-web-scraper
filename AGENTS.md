@@ -2,12 +2,13 @@
 
 This repository holds First Web Scraper, a step-by-step tutorial that teaches
 students how to write a web scraper with Python. It is a teaching repository,
-not a library. It has no package, no tests and no release process.
+not a library. It has no package and no release process.
 
 ## Repository Structure
 
 - `docs/`: The Sphinx tutorial, written in Markdown. This is the product.
 - `scrapers/crime/scrape.py`: The finished scraper the tutorial builds.
+- `tests/`: Runs the tutorial's code samples against a made-up roster page.
 - `inmates.csv`: The sample output the scraper writes.
 - `pyproject.toml`: Dependencies and tool settings.
 - `.github/workflows/docs.yaml`: Builds the docs on every pull request and
@@ -32,12 +33,24 @@ Use these commands while making changes:
 
 ```sh
 make check   # Fast, non-mutating lint, format, type and workflow checks
-make verify  # Full local CI suite: checks plus a strict docs build
+make test    # Run the tutorial code samples, offline
+make verify  # Full local CI suite: checks, tests and a strict docs build
 make docs    # Live-reloading preview, as the README teaches
 ```
 
 Use `make fix` or `make format` only when you mean to change source files.
 `make hooks` may also modify files.
+
+## Tests
+
+`make test` reads every Python sample in `docs/web-scraping.md`, runs it with the
+locked `requests` and `bs4` against `tests/fixtures/roster.html` served from
+this computer, and checks the printed rows and `inmates.csv`. It never contacts
+the county site, so it cannot tell you the real page has changed. Keep the
+fixture's names invented. CI runs it, and `ci-ok` requires it.
+
+One sample opens its file with mode `""` and fails. The test expects that
+failure; remove the `BROKEN` mark when the lesson is fixed.
 
 ## Documentation
 
@@ -82,7 +95,8 @@ make bootstrap
 
 ## Change Guidelines
 
-- Keep the tutorial text, its code samples and `scrapers/` in step.
+- Keep the tutorial text, its code samples and `scrapers/` in step. `make test`
+  fails if `scrape.py` differs from the last sample.
 - Write Google-style docstrings with `Args`, `Returns` and `Examples` for any
   new Python outside `scrapers/`.
 - Never commit `.env` files, `.env.worktree` or credentials.

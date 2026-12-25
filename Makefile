@@ -13,7 +13,7 @@ SPACE := $(EMPTY) $(EMPTY)
 ENV_FILE_ESCAPED := $(subst $(SPACE),\$(SPACE),$(ENV_FILE))
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run $(if $(wildcard $(ENV_FILE_ESCAPED)),,--no-env-file)
 
-.PHONY: help bootstrap link-skills prune-worktrees run install install-all install-dev install-docs check verify diff-check lint format-check format fix type-check workflow-check suppression-check docs docs-check build-docs serve-docs hooks clean
+.PHONY: help bootstrap link-skills prune-worktrees run install install-all install-dev install-docs check verify diff-check lint format-check format fix type-check workflow-check suppression-check test docs docs-check build-docs serve-docs hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -49,7 +49,7 @@ install-docs: ## Install dependencies for documentation
 
 check: diff-check lint format-check type-check workflow-check suppression-check ## Run fast, non-mutating code checks
 
-verify: check docs-check ## Run all local CI checks
+verify: check test docs-check ## Run all local CI checks
 
 diff-check: ## Check the diff for whitespace errors
 	git diff --check
@@ -75,6 +75,9 @@ workflow-check: ## Audit GitHub Actions workflows with Zizmor
 
 suppression-check: ## Fail if lint or type-check suppressions grew past the baseline
 	$(RUN) python scripts/check_suppression_inventory.py
+
+test: ## Run the tutorial code against a made-up roster page
+	$(RUN) pytest
 
 docs: ## Serve the documentation with live reload, as the README teaches
 	cd ./docs/ && $(RUN) make livehtml
